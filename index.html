@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut & Style Urbana - Redesign Concept</title>
+<style>
+:root{--plum:#3b1d36;--rose:#c9788f;--gold:#c9a24b;--cream:#fbf6f0;--ink:#2a1a27;--mute:#7a6a76;--line:#eadfd6;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-weight:600;line-height:1.2}
+.sans{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.banner{background:#fff3cd;color:#664d03;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,246,240,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-size:20px;letter-spacing:.5px;color:var(--plum)}
+.logo b{color:var(--rose)}
+nav a.link{font:14px system-ui,sans-serif;color:var(--ink);text-decoration:none;margin-left:22px}
+.btn{display:inline-block;font:600 15px system-ui,sans-serif;padding:13px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-plum{background:var(--plum);color:#fff}
+.btn-out{border:1.5px solid var(--plum);color:var(--plum);background:transparent}
+.hero{background:linear-gradient(135deg,var(--plum),#5a2a52);color:#fff;padding:72px 0 64px}
+.hero h1{font-size:clamp(30px,5vw,50px);max-width:640px}
+.hero p{max-width:520px;margin:16px 0 26px;color:#eadbe6;font-family:system-ui,sans-serif}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font:14px system-ui,sans-serif;color:#eadbe6}
+.trust strong{display:block;font:600 22px Georgia,serif;color:var(--gold)}
+h2.title{font-size:30px;color:var(--plum);margin-bottom:6px}
+.sub{font-family:system-ui,sans-serif;color:var(--mute);margin-bottom:28px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px;color:var(--plum);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;font:15px system-ui,sans-serif;padding:7px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row span:last-child{font-weight:600;color:var(--plum)}
+.note{font:12px system-ui,sans-serif;color:var(--mute);margin-top:12px}
+.rev-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.score{font:600 40px Georgia,serif;color:var(--plum)}
+.stars{color:var(--gold);letter-spacing:2px}
+.ph{background:repeating-linear-gradient(45deg,#f3e9e1,#f3e9e1 10px,#efe2d8 10px,#efe2d8 20px);border:2px dashed #cdb6a6;border-radius:12px;color:#8a7466;font:13px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ba .ph{height:170px}
+.team .ph{height:150px;border-radius:50%;width:150px;margin:0 auto 10px}
+.team{text-align:center;font-family:system-ui,sans-serif}
+.team b{display:block;font-family:Georgia,serif;color:var(--plum)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;font-family:system-ui,sans-serif}
+.info h3{font:600 17px Georgia,serif;color:var(--plum);margin-bottom:8px}
+.info td{padding:3px 14px 3px 0;font-size:15px}
+form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px;font-family:system-ui,sans-serif}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+input,select{width:100%;padding:12px;border:1px solid #d9cbc0;border-radius:10px;font-size:15px;background:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;font-family:system-ui,sans-serif}
+summary{font-weight:600;cursor:pointer;color:var(--plum)}
+details p{margin-top:8px;color:var(--mute);font-size:15px}
+footer{background:var(--plum);color:#d9c6d3;padding:30px 0;font:14px system-ui,sans-serif;text-align:center}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--wa);color:#fff;font:600 15px system-ui,sans-serif;padding:14px 20px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.bar{display:none}
+@media(max-width:640px){nav a.link{display:none}.f2{grid-template-columns:1fr}.float{display:none}
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+.bar a{flex:1;text-align:center;padding:15px;font:600 15px system-ui,sans-serif;text-decoration:none;color:#fff}
+body{padding-bottom:52px}}
+</style>
+</head>
+<body>
+<div class="banner">CONCEPT MOCKUP for Cut &amp; Style, M3M Urbana. Prices, hours, phone number and review slots are placeholders to be replaced with the salon's real details.</div>
+
+<nav><div class="wrap">
+  <div class="logo">Cut <b>&amp;</b> Style <small class="sans" style="font-size:12px;color:var(--mute)">Urbana</small></div>
+  <div><a class="link" href="#prices">Prices</a><a class="link" href="#reviews">Reviews</a><a class="link" href="#work">Our Work</a><a class="link" href="#visit">Visit</a>
+  <a class="btn btn-wa" style="margin-left:22px;padding:9px 18px" href="#book">Book on WhatsApp</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Walk in tired. Walk out sharp.</h1>
+  <p>Haircuts, colour, hair spa, facials, waxing and bridal makeup at M3M Urbana, Sector 67 Gurugram. Clear prices. Booking in under a minute.</p>
+  <div class="cta">
+    <a class="btn btn-wa" href="#book">Book on WhatsApp</a>
+    <a class="btn btn-out" style="color:#fff;border-color:#fff" href="#prices">See prices</a>
+  </div>
+  <div class="trust">
+    <div><strong>250+</strong>Google reviews</div>
+    <div><strong>[4.x]</strong>Google rating (add real)</div>
+    <div><strong>Walk-ins</strong>welcome</div>
+  </div>
+</div></header>
+
+<section id="prices"><div class="wrap">
+  <h2 class="title">Our prices</h2>
+  <p class="sub">No surprises. Tap any service to book it directly.</p>
+  <div class="menu">
+    <div class="card"><h3>Hair</h3>
+      <div class="row"><span>Haircut (women)</span><span>₹ ___</span></div>
+      <div class="row"><span>Haircut (men)</span><span>₹ ___</span></div>
+      <div class="row"><span>Hair wash and styling</span><span>₹ ___</span></div>
+      <div class="row"><span>Global colour</span><span>from ₹ ___</span></div>
+      <div class="row"><span>Hair spa</span><span>from ₹ ___</span></div>
+    </div>
+    <div class="card"><h3>Skin</h3>
+      <div class="row"><span>Cleanup</span><span>₹ ___</span></div>
+      <div class="row"><span>Signature facial</span><span>from ₹ ___</span></div>
+      <div class="row"><span>De-tan</span><span>₹ ___</span></div>
+    </div>
+    <div class="card"><h3>Waxing &amp; Nails</h3>
+      <div class="row"><span>Full arms</span><span>₹ ___</span></div>
+      <div class="row"><span>Full legs</span><span>₹ ___</span></div>
+      <div class="row"><span>Manicure</span><span>₹ ___</span></div>
+      <div class="row"><span>Pedicure</span><span>₹ ___</span></div>
+    </div>
+    <div class="card"><h3>Bridal &amp; Groom</h3>
+      <div class="row"><span>Bridal makeup</span><span>on consultation</span></div>
+      <div class="row"><span>Groom grooming</span><span>on consultation</span></div>
+      <div class="row"><span>Trial session</span><span>₹ ___</span></div>
+    </div>
+  </div>
+  <p class="note">Placeholder amounts. The real price list goes here. Each treatment gets a one-line explanation (what is included, how long it takes).</p>
+</div></section>
+
+<section id="reviews" style="background:#fff"><div class="wrap">
+  <h2 class="title">What clients say on Google</h2>
+  <p class="sub">Real reviews, pulled live from the salon's Google Business profile.</p>
+  <div class="rev-top">
+    <div class="score">[4.x]</div>
+    <div><div class="stars">★★★★★</div><div class="sans" style="font-size:14px;color:var(--mute)">Based on 250+ Google reviews</div></div>
+    <a class="btn btn-out" style="margin-left:auto" href="#">Read all on Google</a>
+  </div>
+  <div class="grid3">
+    <div class="ph" style="height:130px">Review 1<br>(real Google review pasted here)</div>
+    <div class="ph" style="height:130px">Review 2<br>(real Google review pasted here)</div>
+    <div class="ph" style="height:130px">Review 3<br>(real Google review pasted here)</div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2 class="title">Our work</h2>
+  <p class="sub">Results speak louder than interiors. Real before and after photos from the salon.</p>
+  <div class="grid3">
+    <div class="ba"><div class="ph">Before</div><div class="ph">After<br>Haircut</div></div>
+    <div class="ba"><div class="ph">Before</div><div class="ph">After<br>Colour</div></div>
+    <div class="ba"><div class="ph">Before</div><div class="ph">After<br>Bridal</div></div>
+  </div>
+  <h2 class="title" style="margin-top:44px">Meet your stylists</h2>
+  <p class="sub">People book people. Names, photos and specialities build trust.</p>
+  <div class="grid3 team">
+    <div><div class="ph">Photo</div><b>[Stylist name]</b>Hair colour specialist</div>
+    <div><div class="ph">Photo</div><b>[Stylist name]</b>Skin &amp; facials</div>
+    <div><div class="ph">Photo</div><b>[Stylist name]</b>Bridal makeup</div>
+  </div>
+</div></section>
+
+<section id="book" style="background:#fff"><div class="wrap" style="max-width:640px">
+  <h2 class="title">Book your visit</h2>
+  <p class="sub">Pick a service and time. We confirm on WhatsApp.</p>
+  <form id="f" onsubmit="return go(event)">
+    <div class="f2">
+      <div><label>Your name</label><input id="n" required placeholder="Name"></div>
+      <div><label>Phone</label><input id="p" required inputmode="tel" placeholder="Mobile number"></div>
+    </div>
+    <div><label>Service</label>
+      <select id="s"><option>Haircut / wash</option><option>Hair colour</option><option>Hair spa / treatment</option><option>Facial</option><option>Waxing</option><option>Manicure / pedicure</option><option>Bridal / groom makeup</option></select></div>
+    <div class="f2">
+      <div><label>Date</label><input id="d" type="date" required></div>
+      <div><label>Preferred time</label><select id="t"><option>Morning (10-1)</option><option>Afternoon (1-4)</option><option>Evening (4-8)</option></select></div>
+    </div>
+    <button class="btn btn-wa" type="submit">Send booking on WhatsApp</button>
+    <div class="note" style="margin-top:0">Opens WhatsApp with your details filled in. Replace 91XXXXXXXXXX in the code with the salon's one real number.</div>
+  </form>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2 class="title">Visit us</h2>
+  <p class="sub">Everything you need before you arrive, in plain text.</p>
+  <div class="info">
+    <div class="card"><h3>Address</h3>M3M Urbana, Sector 67, Gurugram<br><a href="#" style="color:var(--rose)">Open in Google Maps</a><div class="note">Add parking and landmark details here.</div></div>
+    <div class="card"><h3>Opening hours</h3><table><tr><td>Mon to Sun</td><td>__ am to __ pm</td></tr></table><div class="note">Placeholder hours.</div></div>
+    <div class="card"><h3>Contact</h3>Call or WhatsApp<br><b>+91 XXXXX XXXXX</b><div class="note">One number, used everywhere.</div></div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap" style="max-width:720px">
+  <h2 class="title">Quick answers</h2>
+  <p class="sub" style="margin-bottom:18px">The questions people ask before booking, answered up front.</p>
+  <details open><summary>Do you accept walk-ins?</summary><p>[Salon's real answer]</p></details>
+  <details open><summary>Which products do you use?</summary><p>[Brands used, e.g. colour and skincare lines]</p></details>
+  <details open><summary>How long does a session take?</summary><p>[Typical durations per service]</p></details>
+  <details open><summary>Do you offer home services?</summary><p>[Yes or no, and areas covered]</p></details>
+  <details open><summary>What hygiene measures do you follow?</summary><p>[Sterilisation and disposable-kit details]</p></details>
+</div></section>
+
+<footer><div class="wrap">Cut &amp; Style Salon, M3M Urbana, Sector 67 Gurugram<br>Concept redesign mockup</div></footer>
+
+<a class="float" href="#book">Chat on WhatsApp</a>
+<div class="bar"><a style="background:var(--plum)" href="tel:+91XXXXXXXXXX">Call</a><a style="background:var(--wa)" href="#book">WhatsApp</a></div>
+
+<script>
+function go(e){
+  e.preventDefault();
+  var m="Hi, I'd like to book.\nName: "+n.value+"\nPhone: "+p.value+"\nService: "+s.value+"\nDate: "+d.value+"\nTime: "+t.value;
+  window.open("https://wa.me/91XXXXXXXXXX?text="+encodeURIComponent(m),"_blank");
+  return false;
+}
+</script>
+</body>
+</html>
